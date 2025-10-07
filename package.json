@@ -1,0 +1,31 @@
+{
+    "name": "medcare-scheduler",
+    "version": "1.0.0",
+    "description": "Smart Medical Equipment Maintenance System",
+    "main": "index.html",
+    "scripts": {
+        "start": "npx http-server -p 3000 -c-1",
+        "setup-db": "node mongodb-setup.js",
+        "dev": "npx http-server -p 3000 -c-1 --cors"
+    },
+    "keywords": [
+        "medical",
+        "equipment",
+        "maintenance",
+        "scheduler",
+        "healthcare",
+        "firebase",
+        "mongodb"
+    ],
+    "author": "MedCare Team",
+    "license": "MIT",
+    "dependencies": {
+        "mongodb": "^6.3.0"
+    },
+    "devDependencies": {
+        "http-server": "^14.1.1"
+    },
+    "engines": {
+        "node": ">=16.0.0"
+    }
+}

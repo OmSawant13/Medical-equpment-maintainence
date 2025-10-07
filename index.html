@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<!-- DSA: HTML Document Structure (Tree Data Structure) -->
+<html lang="en">
+
+<head>
+    <!-- DSA: Metadata and Resource Loading (Hash Map of Resources) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare Scheduler - Medical Equipment Maintenance</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- DSA: Navigation Structure (Linked List of Navigation Items) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- DSA: Brand Logo (Single Node) -->
+            <div class="nav-brand">
+                <i class="fas fa-hospital"></i>
+                <span>MedCare Scheduler</span>
+            </div>
+            <!-- DSA: Navigation Menu (Array of Links) -->
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#equipment" class="nav-link">Equipment</a>
+                <a href="#maintenance" class="nav-link">Maintenance</a>
+                <a href="#technicians" class="nav-link">Technicians</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-auth">
+                <div id="userProfile" class="user-profile" style="display: none;">
+                    <img id="userPhoto" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiM2NjdlZWEiLz4KPHBhdGggZD0iTTE2IDE2QzE4LjIwOTEgMTYgMjAgMTQuMjA5MSAyMCAxMkMyMCA5Ljc5MDg2IDE4LjIwOTEgOCAxNiA4QzEzLjc5MDkgOCAxMiA5Ljc5MDg2IDEyIDEyQzEyIDE0LjIwOTEgMTMuNzkwOSAxNiAxNiAxNloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiAxOEMxMi42ODYzIDE4IDEwIDIwLjY4NjMgMTAgMjRIMjJDMjIgMjAuNjg2MyAxOS4zMTM3IDE4IDE2IDE4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+"
+                        alt="User Photo" class="user-photo">
+                    <span id="userName"></span>
+                    <button id="signOutBtn" class="btn btn-secondary">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DSA: Login Screen (Authentication Gate) -->
+    <div id="loginScreen" class="login-screen" style="display: flex;">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-hospital"></i>
+                    <h1>MedCare Scheduler</h1>
+                </div>
+                <p class="login-subtitle">Smart Medical Equipment Maintenance System</p>
+            </div>
+
+            <div class="login-content">
+                <div class="login-card">
+                    <h2>Welcome Back</h2>
+                    <p>Please sign in to access the medical equipment management system</p>
+
+                    <div class="login-actions">
+                        <button id="loginSignInBtn" class="btn btn-primary btn-large">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </button>
+                        <button id="loginSignUpBtn" class="btn btn-secondary btn-large">
+                            <i class="fas fa-user-plus"></i>
+                            Create Account
+                        </button>
+                        <button id="loginAdminBtn" class="btn btn-admin btn-large">
+                            <i class="fas fa-shield-alt"></i>
+                            Admin Access
+                        </button>
+                    </div>
+
+                    <div class="login-features">
+                        <h3>System Features:</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Equipment Management</li>
+                            <li><i class="fas fa-check"></i> Maintenance Scheduling</li>
+                            <li><i class="fas fa-check"></i> Technician Assignment</li>
+                            <li><i class="fas fa-check"></i> Health Monitoring</li>
+                            <li><i class="fas fa-check"></i> Predictive Analytics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" style="display: none;">
+        <!-- Dashboard Section -->
+        <!-- DSA: Dashboard Section (Tree Node with Data Display) -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1>Equipment Dashboard</h1>
+                <p>Monitor and manage medical equipment maintenance</p>
+            </div>
+
+            <!-- DSA: Stats Grid (Array of Statistical Data Cards) -->
+            <div class="stats-grid">
+                <!-- DSA: Equipment Count Card (Single Data Point) -->
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalEquipment">0</h3>
+                        <p>Total Equipment</p>
+                    </div>
+                </div>
+                <!-- DSA: Urgent Maintenance Card (Priority Queue Element) -->
+                <div class="stat-card">
+                    <div class="stat-icon urgent">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="urgentMaintenance">0</h3>
+                        <p>Urgent Maintenance</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon scheduled">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="scheduledMaintenance">0</h3>
+                        <p>Scheduled Maintenance</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="completedMaintenance">0</h3>
+                        <p>Completed This Month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment Status Overview -->
+            <div class="overview-section">
+                <h2>Equipment Status Overview</h2>
+                <div class="equipment-grid" id="equipmentGrid">
+                    <!-- Equipment cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- DSA: Equipment Health Monitoring Section (Advanced Analytics) -->
+            <div class="health-monitoring-section">
+                <h2><i class="fas fa-heartbeat"></i> Equipment Health Monitoring</h2>
+                <p>Predictive analytics and health scoring for proactive maintenance</p>
+
+                <!-- DSA: Health Metrics Grid (Array of Health Indicators) -->
+                <div class="health-metrics-grid">
+                    <!-- DSA: Overall Health Score Card (Single Metric) -->
+                    <div class="health-card">
+                        <div class="health-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="health-content">
+                            <h3 id="overallHealthScore">--</h3>
+                            <p>Overall Health Score</p>
+                            <div class="health-bar">
+                                <div class="health-progress" id="healthProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DSA: Predictive Maintenance Card (Forecasting Algorithm) -->
+                    <div class="health-card">
+                        <div class="health-icon predictive">
+                            <i class="fas fa-crystal-ball"></i>
+                        </div>
+                        <div class="health-content">
+                            <h3 id="predictiveAlerts">--</h3>
+                            <p>Predictive Alerts</p>
+                            <span class="health-trend" id="healthTrend">--</span>
+                        </div>
+                    </div>
+
+                    <!-- DSA: Equipment Lifecycle Card (Time-based Analysis) -->
+                    <div class="health-card">
+                        <div class="health-icon lifecycle">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="health-content">
+                            <h3 id="avgLifespan">--</h3>
+                            <p>Avg Equipment Age</p>
+                            <span class="lifecycle-status" id="lifecycleStatus">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DSA: Health Analytics Chart (Data Visualization) -->
+                <div class="health-analytics">
+                    <h3><i class="fas fa-chart-area"></i> Equipment Health Trends</h3>
+                    <p>This section shows equipment health trends over time using advanced analytics and machine learning algorithms to predict maintenance needs and optimize equipment lifecycle management.</p>
+                    <div class="chart-container">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Health Trend Chart: Equipment health scores over time will be visualized here using Chart.js with real-time data from Firebase and MongoDB aggregation pipelines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DSA: Admin Dashboard Section (System Administration) -->
+            <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+                <h2><i class="fas fa-shield-alt"></i> System Administration</h2>
+                <p>Full system access and data management capabilities</p>
+
+                <!-- DSA: Admin Stats Grid (System Overview) -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="admin-stat-content">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="admin-stat-content">
+                            <h3 id="activeUsers">0</h3>
+                            <p>Active Users</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="admin-stat-content">
+                            <h3 id="systemHealth">100%</h3>
+                            <p>System Health</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="admin-stat-content">
+                            <h3 id="dataUsage">0 MB</h3>
+                            <p>Data Usage</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DSA: Admin Data Tables (System Data Display) -->
+                <div class="admin-data-section">
+                    <h3><i class="fas fa-table"></i> System Data Overview</h3>
+                    <div class="admin-tables">
+                        <div class="admin-table">
+                            <h4>All Equipment (Including Unsigned)</h4>
+                            <div id="adminEquipmentList" class="admin-list">
+                                <!-- Admin equipment list will be populated -->
+                            </div>
+                        </div>
+                        <div class="admin-table">
+                            <h4>All Maintenance Records</h4>
+                            <div id="adminMaintenanceList" class="admin-list">
+                                <!-- Admin maintenance list will be populated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipment Management Section -->
+        <section id="equipment" class="content-section">
+            <div class="section-header">
+                <h1>Equipment Management</h1>
+                <button id="addEquipmentBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add New Equipment
+                </button>
+            </div>
+
+            <div class="equipment-list" id="equipmentList">
+                <!-- Equipment list will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Maintenance Section -->
+        <section id="maintenance" class="content-section">
+            <div class="section-header">
+                <h1>Maintenance Schedule</h1>
+                <div class="header-actions">
+                    <button id="addMaintenanceBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Schedule Maintenance
+                    </button>
+                    <div class="filter-controls">
+                        <select id="statusFilter" class="form-control">
+                            <option value="all">All Status</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="maintenance-list" id="maintenanceList">
+                <!-- Maintenance tasks will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Technicians Section -->
+        <section id="technicians" class="content-section">
+            <div class="section-header">
+                <h1>Technician Management</h1>
+                <button id="addTechnicianBtn" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    Add Technician
+                </button>
+            </div>
+
+            <div class="technician-list" id="technicianList">
+                <!-- Technician list will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sign In to MedCare Scheduler</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="signInForm" class="modal-form">
+                <div class="form-group">
+                    <label for="signInEmail">Email Address</label>
+                    <input type="email" id="signInEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signInPassword">Password</label>
+                    <input type="password" id="signInPassword" name="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelSignIn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </div>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="showSignUp">Sign Up</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signUpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="signUpForm" class="modal-form">
+                <div class="form-group">
+                    <label for="signUpName">Full Name</label>
+                    <input type="text" id="signUpName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signUpEmail">Email Address</label>
+                    <input type="email" id="signUpEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signUpPassword">Password</label>
+                    <input type="password" id="signUpPassword" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="signUpConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signUpConfirmPassword" name="confirmPassword" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelSignUp">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </div>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="showSignIn">Sign In</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DSA: Admin Login Modal (Special Access Control) -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header admin-header">
+                <h2><i class="fas fa-shield-alt"></i> Admin Access</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="adminForm" class="modal-form">
+                <div class="admin-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Administrator access provides full system control and data visibility.</p>
+                </div>
+                <div class="form-group">
+                    <label for="adminKey">Admin Key</label>
+                    <input type="password" id="adminKey" name="adminKey" required placeholder="Enter admin key">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password</label>
+                    <input type="password" id="adminPassword" name="adminPassword" required placeholder="Enter admin password">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelAdmin">Cancel</button>
+                    <button type="submit" class="btn btn-admin">Access Admin Panel</button>
+                </div>
+                <div class="form-footer">
+                    <p><strong>Admin Credentials:</strong></p>
+                    <p>Key: <code>admin_access_2024</code></p>
+                    <p>Password: <code>medcare_admin_secure</code></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Equipment Modal -->
+    <div id="equipmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="equipmentModalTitle">Add Equipment</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="equipmentForm" class="modal-form">
+                <div class="form-group">
+                    <label for="equipmentName">Equipment Name</label>
+                    <input type="text" id="equipmentName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentModel">Model</label>
+                    <input type="text" id="equipmentModel" name="model" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentSerial">Serial Number</label>
+                    <input type="text" id="equipmentSerial" name="serialNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentDepartment">Department</label>
+                    <select id="equipmentDepartment" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="ICU">ICU</option>
+                        <option value="Radiology">Radiology</option>
+                        <option value="Emergency">Emergency</option>
+                        <option value="Surgery">Surgery</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentPurchaseDate">Purchase Date</label>
+                    <input type="date" id="equipmentPurchaseDate" name="purchaseDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentLastMaintenance">Last Maintenance Date</label>
+                    <input type="date" id="equipmentLastMaintenance" name="lastMaintenanceDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentMaintenanceInterval">Maintenance Interval (days)</label>
+                    <input type="number" id="equipmentMaintenanceInterval" name="maintenanceInterval" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentCriticality">Criticality Score (1-10)</label>
+                    <input type="number" id="equipmentCriticality" name="criticalityScore" min="1" max="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipmentCondition">Condition Status</label>
+                    <select id="equipmentCondition" name="conditionStatus" required>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Fair">Fair</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEquipment">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Equipment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Maintenance Modal -->
+    <div id="maintenanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="maintenanceModalTitle">Schedule Maintenance</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="maintenanceForm" class="modal-form">
+                <div class="form-group">
+                    <label for="maintenanceEquipment">Equipment</label>
+                    <select id="maintenanceEquipment" name="equipmentId" required>
+                        <option value="">Select Equipment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="maintenanceType">Maintenance Type</label>
+                    <select id="maintenanceType" name="type" required>
+                        <option value="">Select Type</option>
+                        <option value="Preventive">Preventive Maintenance</option>
+                        <option value="Corrective">Corrective Maintenance</option>
+                        <option value="Emergency">Emergency Repair</option>
+                        <option value="Calibration">Calibration</option>
+                        <option value="Inspection">Safety Inspection</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="maintenanceDueDate">Due Date</label>
+                    <input type="datetime-local" id="maintenanceDueDate" name="dueDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="maintenancePriority">Priority</label>
+                    <select id="maintenancePriority" name="priority" required>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="urgent">Urgent</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="maintenanceTechnician">Assigned Technician</label>
+                    <select id="maintenanceTechnician" name="technicianId">
+                        <option value="">Auto-assign</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="maintenanceDescription">Description</label>
+                    <textarea id="maintenanceDescription" name="description" rows="3" placeholder="Describe the maintenance task..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="maintenanceEstimatedDuration">Estimated Duration (hours)</label>
+                    <input type="number" id="maintenanceEstimatedDuration" name="estimatedDuration" min="0.5" max="24" step="0.5" placeholder="2.0">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelMaintenance">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Schedule Maintenance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Technician Modal -->
+    <div id="technicianModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="technicianModalTitle">Add Technician</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="technicianForm" class="modal-form">
+                <div class="form-group">
+                    <label for="technicianName">Full Name</label>
+                    <input type="text" id="technicianName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="technicianEmail">Email</label>
+                    <input type="email" id="technicianEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="technicianPhone">Phone Number</label>
+                    <input type="tel" id="technicianPhone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="technicianSpecialization">Specialization</label>
+                    <select id="technicianSpecialization" name="specialization" required>
+                        <option value="">Select Specialization</option>
+                        <option value="General">General</option>
+                        <option value="Radiology">Radiology Equipment</option>
+                        <option value="ICU">ICU Equipment</option>
+                        <option value="Surgery">Surgical Equipment</option>
+                        <option value="Cardiology">Cardiology Equipment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="technicianExperience">Experience (years)</label>
+                    <input type="number" id="technicianExperience" name="experience" min="0" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelTechnician">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Technician</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZbQlMcvo7d0_kQOZ2bPn60gYuCJMvZTY",
+            authDomain: "medical-e06d3.firebaseapp.com",
+            databaseURL: "https://medical-e06d3-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "medical-e06d3",
+            storageBucket: "medical-e06d3.firebasestorage.app",
+            messagingSenderId: "785379484085",
+            appId: "1:785379484085:web:6318e27043bb35ca1539fc",
+            measurementId: "G-P9Q8TES36C"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const analytics = firebase.analytics();
+
+        // Make Firebase available globally
+        window.firebase = {
+            auth,
+            db,
+            signInWithEmailAndPassword: (auth, email, password) => auth.signInWithEmailAndPassword(email, password),
+            createUserWithEmailAndPassword: (auth, email, password) => auth.createUserWithEmailAndPassword(email, password),
+            updateProfile: (user, profile) => user.updateProfile(profile),
+            signOut: (auth) => auth.signOut(),
+            onAuthStateChanged: (auth, callback) => auth.onAuthStateChanged(callback),
+            collection: (db, path) => db.collection(path),
+            addDoc: (collection, data) => collection.add(data),
+            getDocs: (query) => query.get(),
+            updateDoc: (doc, data) => doc.update(data),
+            deleteDoc: (doc) => doc.delete(),
+            doc: (db, path, id) => db.collection(path).doc(id),
+            query: (collection) => collection,
+            orderBy: (query, field, direction) => query.orderBy(field, direction),
+            where: (query, field, operator, value) => query.where(field, operator, value)
+        };
+    </script>
+
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

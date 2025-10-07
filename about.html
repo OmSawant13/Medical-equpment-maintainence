@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About & Pricing | MedCare Scheduler</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZbQlMcvo7d0_kQOZ2bPn60gYuCJMvZTY",
+            authDomain: "medical-e06d3.firebaseapp.com",
+            databaseURL: "https://medical-e06d3-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "medical-e06d3",
+            storageBucket: "medical-e06d3.firebasestorage.app",
+            messagingSenderId: "785379484085",
+            appId: "1:785379484085:web:6318e27043bb35ca1539fc",
+            measurementId: "G-P9Q8TES36C"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+    </script>
+    <style>
+        /* Only add minimal custom styles for About page content */
+        
+        .about-content {
+            margin-top: 6rem;
+            /* Account for fixed navbar */
+            padding: 2rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: #4285f4;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -15px;
+            border-radius: 2px;
+        }
+        
+        .pricing-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header-custom {
+            background-color: #e8f0fe;
+            color: #1f2937;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .card-header-custom h3 {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: #1a73e8;
+        }
+        
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4285f4;
+            margin-top: 10px;
+        }
+        
+        .price-tag small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #6b7280;
+        }
+        
+        .sustainability-section {
+            background: linear-gradient(45deg, #e8f5e9 0%, #d4edda 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sustainability-section .section-title {
+            color: #28a745;
+        }
+        
+        .sustainability-section .section-title::after {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-hospital"></i>
+                <span>MedCare Scheduler</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="index.html#equipment" class="nav-link">Equipment</a>
+                <a href="index.html#maintenance" class="nav-link">Maintenance</a>
+                <a href="index.html#technicians" class="nav-link">Technicians</a>
+                <a href="about.html" class="nav-link active">About</a>
+            </div>
+            <div class="nav-auth">
+                <button id="signInBtn" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+                <div id="userProfile" class="user-profile" style="display: none;">
+                    <img id="userPhoto" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiM2NjdlZWEiLz4KPHBhdGggZD0iTTE2IDE2QzE4LjIwOTEgMTYgMjAgMTQuMjA5MSAyMCAxMkMyMCA5Ljc5MDg2IDE4LjIwOTEgOCAxNiA4QzEzLjc5MDkgOCAxMiA5Ljc5MDg2IDEyIDEyQzEyIDE0LjIwOTEgMTMuNzkwOSAxNiAxNiAxNloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiAxOEMxMi42ODYzIDE4IDEwIDIwLjY4NjMgMTAgMjRIMjJDMjIgMjAuNjg2MyAxOS4zMTM3IDE4IDE2IDE4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+"
+                        alt="User Photo" class="user-photo">
+                    <span id="userName">User</span>
+                    <button id="signOutBtn" class="btn btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sign In</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="signInForm" class="modal-form">
+                <div class="form-group">
+                    <label for="signInEmail">Email</label>
+                    <input type="email" id="signInEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signInPassword">Password</label>
+                    <input type="password" id="signInPassword" name="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelSignIn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </div>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="showSignUp">Sign Up</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signUpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sign Up</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="signUpForm" class="modal-form">
+                <div class="form-group">
+                    <label for="signUpName">Name</label>
+                    <input type="text" id="signUpName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signUpEmail">Email</label>
+                    <input type="email" id="signUpEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signUpPassword">Password</label>
+                    <input type="password" id="signUpPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelSignUp">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                </div>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="showSignIn">Sign In</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="about-content">
+        <h1 class="section-title">
+            <i class="fas fa-info-circle me-2"></i>About MedCare Scheduler
+        </h1>
+
+        <div class="card shadow-custom mb-5">
+            <div class="card-body p-4">
+                <p class="lead text-center mb-4">
+                    MedCare Scheduler is a comprehensive full-stack solution designed to streamline the maintenance and scheduling of critical medical equipment. Our mission is to enhance patient safety and operational efficiency by providing real-time monitoring and an
+                    intelligent, priority-driven job assignment system.
+                </p>
+                <div class="row pt-3 text-center">
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold text-primary"><i class="fas fa-shield-alt me-2"></i>Safety First</h5>
+                        <p class="text-muted">Ensure all critical equipment meets maintenance schedules, drastically reducing failure risks and protecting patient safety.</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold text-primary"><i class="fas fa-chart-line me-2"></i>Smart Scheduling</h5>
+                        <p class="text-muted">Automatically calculate job priority based on equipment criticality, usage patterns, and overdue status using AI algorithms.</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold text-primary"><i class="fas fa-cogs me-2"></i>Efficiency</h5>
+                        <p class="text-muted">Optimize technician utilization by matching job requirements with skillsets, location, and availability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">
+            <i class="fas fa-wallet me-2"></i>Pricing & Plans
+        </h2>
+
+        <div class="d-flex justify-content-center mb-4">
+            <div class="btn-group" role="group" aria-label="Pricing toggle">
+                <button type="button" class="btn btn-primary" id="price-monthly">Monthly</button>
+                <button type="button" class="btn btn-outline-primary" id="price-annual">Annual (Save 10%)</button>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4 text-center">
+            <div class="col">
+                <div class="card pricing-card shadow">
+                    <div class="card-header-custom bg-light">
+                        <h3>Free Plan</h3>
+                        <div class="price-tag" data-monthly="$0" data-annual="$0">$0<small>/month</small></div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>10 Equipment Limit</li>
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>Basic Scheduling</li>
+                            <li class="list-group-item"><i class="fas fa-times text-danger me-2"></i>No Priority Scoring</li>
+                            <li class="list-group-item"><i class="fas fa-times text-danger me-2"></i>No Real-Time Monitoring</li>
+                        </ul>
+                        <button class="btn btn-secondary w-100 disabled">Current Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card pricing-card shadow">
+                    <div class="card-header-custom">
+                        <h3>Professional Plan</h3>
+                        <div class="price-tag" data-monthly="$99" data-annual="$89.10">$99<small>/month</small></div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>100 Equipment Limit</li>
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>Intelligent Priority Scoring</li>
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>Basic Technician Assignment</li>
+                            <li class="list-group-item"><i class="fas fa-times text-danger me-2"></i>No Real-Time Monitoring</li>
+                        </ul>
+                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#paymentModal">Choose Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card pricing-card shadow">
+                    <div class="card-header-custom bg-primary-light">
+                        <h3>Enterprise Plan</h3>
+                        <div class="price-tag" data-monthly="$299" data-annual="$269.10">$299<small>/month</small></div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>Unlimited Equipment</li>
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>Intelligent Priority Scoring</li>
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>Skill/Location-Based Assignment</li>
+                            <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>Real-Time Monitoring (Firebase)</li>
+                        </ul>
+                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#paymentModal">Choose Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sustainability-section shadow-sm text-center mt-5">
+            <h2 class="section-title mb-3 text-success">
+                <i class="fas fa-leaf me-2"></i>Our Commitment to Sustainability
+            </h2>
+            <p class="lead">
+                By optimizing equipment maintenance, we reduce premature hardware replacement and extend the lifespan of costly medical devices, contributing to a smaller environmental footprint in healthcare operations.
+            </p>
+            <p class="text-muted">
+                Better scheduling means less waste and better resource management.
+            </p>
+        </div>
+    </div>
+
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentModalLabel"><i class="fas fa-credit-card me-2"></i>Redirecting to Payment...</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="lead">You are about to be redirected to our secure payment gateway to process your subscription.</p>
+                    <p class="text-muted">This is a simulation. In a real application, this would open a new tab/iframe for Stripe/PayPal etc.</p>
+                    <div class="spinner-border text-primary mt-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="index.html" class="btn btn-primary">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Show profile function
+        function showProfile() {
+            const currentUser = auth.currentUser;
+            if (currentUser) {
+                alert(`Profile Information:\n\nName: ${currentUser.displayName || 'Not set'}\nEmail: ${currentUser.email}\nUID: ${currentUser.uid}`);
+            } else {
+                alert('Please log in to view profile.');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                console.error('Logout error:', error);
+                alert('Error signing out. Please try again.');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const monthlyBtn = document.getElementById('price-monthly');
+            const annualBtn = document.getElementById('price-annual');
+            const priceTags = document.querySelectorAll('.price-tag');
+
+            function setPricing(isMonthly) {
+                // Toggle button active state
+                monthlyBtn.classList.toggle('btn-primary', isMonthly);
+                monthlyBtn.classList.toggle('btn-outline-primary', !isMonthly);
+                annualBtn.classList.toggle('btn-primary', !isMonthly);
+                annualBtn.classList.toggle('btn-outline-primary', isMonthly);
+
+                // Update price display
+                priceTags.forEach(tag => {
+                    const price = isMonthly ? tag.dataset.monthly : tag.dataset.annual;
+                    const period = '/month';
+                    tag.innerHTML = `${price}<small>${period}</small>`;
+                });
+            }
+
+            monthlyBtn.addEventListener('click', () => setPricing(true));
+            annualBtn.addEventListener('click', () => setPricing(false));
+
+            // Default to monthly
+            setPricing(true);
+
+            // Update user name in navbar
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    const userName = document.getElementById('userName');
+                    if (userName) {
+                        userName.textContent = user.displayName || user.email;
+                    }
+                    // Show user profile and hide sign in button
+                    document.getElementById('userProfile').style.display = 'flex';
+                    document.getElementById('signInBtn').style.display = 'none';
+                } else {
+                    const userName = document.getElementById('userName');
+                    if (userName) {
+                        userName.textContent = 'Guest';
+                    }
+                    // Hide user profile and show sign in button
+                    document.getElementById('userProfile').style.display = 'none';
+                    document.getElementById('signInBtn').style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

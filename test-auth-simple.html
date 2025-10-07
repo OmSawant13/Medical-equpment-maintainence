@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Auth Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            background: #4285f4;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #3367d6;
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔐 Simple Authentication Test</h1>
+
+        <div id="status" class="status info">
+            <strong>Status:</strong> Ready to test authentication
+        </div>
+
+        <form id="authForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <div class="form-group">
+                <label for="name">Name (for sign up)</label>
+                <input type="text" id="name">
+            </div>
+            <button type="submit" class="btn" id="signInBtn">Sign In</button>
+            <button type="button" class="btn" id="signUpBtn">Sign Up</button>
+            <button type="button" class="btn" id="signOutBtn" style="display: none;">Sign Out</button>
+        </form>
+
+        <div id="userInfo" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+            <h3>✅ Signed In</h3>
+            <p><strong>Name:</strong> <span id="userName"></span></p>
+            <p><strong>Email:</strong> <span id="userEmail"></span></p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZbQlMcvo7d0_kQOZ2bPn60gYuCJMvZTY",
+            authDomain: "medical-e06d3.firebaseapp.com",
+            databaseURL: "https://medical-e06d3-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "medical-e06d3",
+            storageBucket: "medical-e06d3.firebasestorage.app",
+            messagingSenderId: "785379484085",
+            appId: "1:785379484085:web:6318e27043bb35ca1539fc",
+            measurementId: "G-P9Q8TES36C"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        // Update status
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.className = `status ${type}`;
+            status.innerHTML = `<strong>Status:</strong> ${message}`;
+        }
+
+        // Show user info
+        function showUserInfo(user) {
+            document.getElementById('userName').textContent = user.displayName || 'No name';
+            document.getElementById('userEmail').textContent = user.email;
+            document.getElementById('userInfo').style.display = 'block';
+            document.getElementById('signOutBtn').style.display = 'inline-block';
+            document.getElementById('authForm').style.display = 'none';
+        }
+
+        // Hide user info
+        function hideUserInfo() {
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('signOutBtn').style.display = 'none';
+            document.getElementById('authForm').style.display = 'block';
+        }
+
+        // Sign in
+        document.getElementById('signInBtn').addEventListener('click', async(e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                updateStatus('Signing in...', 'info');
+                const result = await auth.signInWithEmailAndPassword(email, password);
+                updateStatus('Sign in successful!', 'success');
+                showUserInfo(result.user);
+            } catch (error) {
+                updateStatus(`Sign in failed: ${error.message}`, 'error');
+            }
+        });
+
+        // Sign up
+        document.getElementById('signUpBtn').addEventListener('click', async(e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const name = document.getElementById('name').value;
+
+            try {
+                updateStatus('Creating account...', 'info');
+                const result = await auth.createUserWithEmailAndPassword(email, password);
+
+                if (name) {
+                    await result.user.updateProfile({
+                        displayName: name
+                    });
+                }
+
+                updateStatus('Account created successfully!', 'success');
+                showUserInfo(result.user);
+            } catch (error) {
+                updateStatus(`Sign up failed: ${error.message}`, 'error');
+            }
+        });
+
+        // Sign out
+        document.getElementById('signOutBtn').addEventListener('click', async() => {
+            try {
+                await auth.signOut();
+                updateStatus('Signed out successfully', 'info');
+                hideUserInfo();
+            } catch (error) {
+                updateStatus(`Sign out failed: ${error.message}`, 'error');
+            }
+        });
+
+        // Monitor auth state
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                showUserInfo(user);
+                updateStatus('User is signed in', 'success');
+            } else {
+                hideUserInfo();
+                updateStatus('No user signed in', 'info');
+            }
+        });
+
+        // Initialize
+        updateStatus('Firebase initialized, ready for testing', 'info');
+    </script>
+</body>
+
+</html>

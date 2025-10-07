@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare Scheduler - Technician Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="technician-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="MedCare Tech">
+</head>
+
+<body class="technician-portal">
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <div class="nav-brand">
+            <i class="fas fa-tools"></i>
+            <span>MedCare Tech</span>
+        </div>
+        <div class="nav-actions">
+            <button id="notificationsBtn" class="nav-btn">
+                <i class="fas fa-bell"></i>
+                <span id="notificationCount" class="notification-badge">0</span>
+            </button>
+            <button id="profileBtn" class="nav-btn">
+                <img id="userAvatar" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiM2NjdlZWEiLz4KPHBhdGggZD0iTTE2IDE2QzE4LjIwOTEgMTYgMjAgMTQuMjA5MSAyMCAxMkMyMCA5Ljc5MDg2IDE4LjIwOTEgOCAxNiA4QzEzLjc5MDkgOCAxMiA5Ljc5MDg2IDEyIDEyQzEyIDE0LjIwOTEgMTMuNzkwOSAxNiAxNiAxNloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiAxOEMxMi42ODYzIDE4IDEwIDIwLjY4NjMgMTAgMjRIMjJDMjIgMjAuNjg2MyAxOS4zMTM3IDE4IDE2IDE4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+" alt="Profile" class="user-avatar">
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="technician-main">
+        <!-- Dashboard Section -->
+        <section id="tech-dashboard" class="tech-section active">
+            <div class="welcome-card">
+                <h1>Welcome back, <span id="technicianName">Technician</span>!</h1>
+                <p>Here's your maintenance schedule for today</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="todayTasks">0</div>
+                    <div class="stat-label">Today's Tasks</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="urgentTasks">0</div>
+                    <div class="stat-label">Urgent</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="completedToday">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+
+            <!-- Today's Tasks -->
+            <div class="tasks-section">
+                <h2>Today's Maintenance Tasks</h2>
+                <div id="todayTasksList" class="tasks-list">
+                    <!-- Tasks will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks Section -->
+        <section id="tech-tasks" class="tech-section">
+            <div class="section-header">
+                <h1>My Tasks</h1>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="urgent">Urgent</button>
+                    <button class="filter-tab" data-filter="scheduled">Scheduled</button>
+                    <button class="filter-tab" data-filter="completed">Completed</button>
+                </div>
+            </div>
+
+            <div id="tasksList" class="tasks-list">
+                <!-- Tasks will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Equipment Section -->
+        <section id="tech-equipment" class="tech-section">
+            <div class="section-header">
+                <h1>Equipment</h1>
+                <button id="scanEquipmentBtn" class="btn btn-primary">
+                    <i class="fas fa-qrcode"></i>
+                    Scan Equipment
+                </button>
+            </div>
+
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="equipmentSearch" placeholder="Search equipment...">
+            </div>
+
+            <div id="equipmentList" class="equipment-list">
+                <!-- Equipment will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="tech-profile" class="tech-section">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img id="profilePhoto" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM2NjdlZWEiLz4KPHBhdGggZD0iTTQwIDQwQzQ1LjUyMjggNDAgNTAgMzUuNTIyOCA1MCAzMEM1MCAyNC40NzcyIDQ1LjUyMjggMjAgNDAgMjBDMzQuNDc3MiAyMCAzMCAyNC40NzcyIDMwIDMwQzMwIDM1LjUyMjggMzQuNDc3MiA0MCA0MCA0MFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MCA0NUMzMi4yNjg0IDQ1IDI1IDUyLjI2ODQgMjUgNjBINjBDNjAgNTIuMjY4NCA1Mi43MzE2IDQ1IDQwIDQ1WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+"
+                        alt="Profile" class="profile-photo">
+                    <div class="profile-info">
+                        <h2 id="profileName">Technician Name</h2>
+                        <p id="profileSpecialization">Specialization</p>
+                        <div class="rating">
+                            <span class="rating-stars">★★★★★</span>
+                            <span class="rating-value">4.8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalTasks">0</div>
+                            <div class="stat-label">Total Tasks</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="completionRate">0%</div>
+                            <div class="stat-label">Completion Rate</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="avgTime">0h</div>
+                            <div class="stat-label">Avg. Time</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="btn btn-secondary" id="updateAvailabilityBtn">
+                        <i class="fas fa-toggle-on"></i>
+                        Update Availability
+                    </button>
+                    <button class="btn btn-secondary" id="viewHistoryBtn">
+                        <i class="fas fa-history"></i>
+                        View History
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-section="tech-dashboard">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="tech-tasks">
+            <i class="fas fa-tasks"></i>
+            <span>Tasks</span>
+        </button>
+        <button class="nav-item" data-section="tech-equipment">
+            <i class="fas fa-hospital"></i>
+            <span>Equipment</span>
+        </button>
+        <button class="nav-item" data-section="tech-profile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Task Detail Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="taskTitle">Task Details</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="task-details">
+                    <div class="detail-row">
+                        <label>Equipment:</label>
+                        <span id="taskEquipment">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Priority:</label>
+                        <span id="taskPriority" class="priority-badge">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Due Date:</label>
+                        <span id="taskDueDate">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Description:</label>
+                        <p id="taskDescription">-</p>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="btn btn-primary" id="startTaskBtn">
+                        <i class="fas fa-play"></i>
+                        Start Task
+                    </button>
+                    <button class="btn btn-success" id="completeTaskBtn" style="display: none;">
+                        <i class="fas fa-check"></i>
+                        Complete Task
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Equipment Detail Modal -->
+    <div id="equipmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="equipmentTitle">Equipment Details</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="equipment-details">
+                    <div class="detail-row">
+                        <label>Name:</label>
+                        <span id="equipmentName">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Model:</label>
+                        <span id="equipmentModel">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Serial Number:</label>
+                        <span id="equipmentSerial">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Department:</label>
+                        <span id="equipmentDepartment">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Condition:</label>
+                        <span id="equipmentCondition" class="condition-badge">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Last Maintenance:</label>
+                        <span id="equipmentLastMaintenance">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZbQlMcvo7d0_kQOZ2bPn60gYuCJMvZTY",
+            authDomain: "medical-e06d3.firebaseapp.com",
+            databaseURL: "https://medical-e06d3-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "medical-e06d3",
+            storageBucket: "medical-e06d3.firebasestorage.app",
+            messagingSenderId: "785379484085",
+            appId: "1:785379484085:web:6318e27043bb35ca1539fc",
+            measurementId: "G-P9Q8TES36C"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const analytics = firebase.analytics();
+
+        // Make Firebase available globally
+        window.firebase = {
+            auth,
+            db,
+            signInWithEmailAndPassword: (auth, email, password) => auth.signInWithEmailAndPassword(email, password),
+            createUserWithEmailAndPassword: (auth, email, password) => auth.createUserWithEmailAndPassword(email, password),
+            updateProfile: (user, profile) => user.updateProfile(profile),
+            signOut: (auth) => auth.signOut(),
+            onAuthStateChanged: (auth, callback) => auth.onAuthStateChanged(callback),
+            collection: (db, path) => db.collection(path),
+            addDoc: (collection, data) => collection.add(data),
+            getDocs: (query) => query.get(),
+            updateDoc: (doc, data) => doc.update(data),
+            deleteDoc: (doc) => doc.delete(),
+            doc: (db, path, id) => db.collection(path).doc(id),
+            query: (collection) => collection,
+            orderBy: (query, field, direction) => query.orderBy(field, direction),
+            where: (query, field, operator, value) => query.where(field, operator, value)
+        };
+    </script>
+
+    <!-- Technician Script -->
+    <script src="technician-script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Connection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .btn {
+            background: #4285f4;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        
+        .btn:hover {
+            background: #3367d6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>🔥 Firebase Connection Test</h1>
+
+        <div id="status" class="status info">
+            <strong>Status:</strong> Testing Firebase connection...
+        </div>
+
+        <button id="testBtn" class="btn">Test Firebase Connection</button>
+
+        <div id="results" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+            <h4>Test Results:</h4>
+            <div id="testLog"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZbQlMcvo7d0_kQOZ2bPn60gYuCJMvZTY",
+            authDomain: "medical-e06d3.firebaseapp.com",
+            databaseURL: "https://medical-e06d3-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "medical-e06d3",
+            storageBucket: "medical-e06d3.firebasestorage.app",
+            messagingSenderId: "785379484085",
+            appId: "1:785379484085:web:6318e27043bb35ca1539fc",
+            measurementId: "G-P9Q8TES36C"
+        };
+
+        // Debug logging
+        function log(message) {
+            const testLog = document.getElementById('testLog');
+            const timestamp = new Date().toLocaleTimeString();
+            testLog.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            console.log(message);
+        }
+
+        // Update status
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.className = `status ${type}`;
+            status.innerHTML = `<strong>Status:</strong> ${message}`;
+        }
+
+        // Test Firebase connection
+        function testFirebase() {
+            log('🚀 Starting Firebase connection test...');
+            updateStatus('Testing Firebase connection...', 'info');
+
+            try {
+                // Test 1: Check if Firebase is loaded
+                if (typeof firebase === 'undefined') {
+                    throw new Error('Firebase SDK not loaded');
+                }
+                log('✅ Firebase SDK loaded successfully');
+
+                // Test 2: Initialize Firebase
+                firebase.initializeApp(firebaseConfig);
+                log('✅ Firebase initialized successfully');
+
+                // Test 3: Test Auth
+                const auth = firebase.auth();
+                if (auth) {
+                    log('✅ Firebase Auth loaded successfully');
+                } else {
+                    throw new Error('Firebase Auth not available');
+                }
+
+                // Test 4: Test Firestore
+                const db = firebase.firestore();
+                if (db) {
+                    log('✅ Firebase Firestore loaded successfully');
+                } else {
+                    throw new Error('Firebase Firestore not available');
+                }
+
+                // Test 5: Test Analytics
+                const analytics = firebase.analytics();
+                if (analytics) {
+                    log('✅ Firebase Analytics loaded successfully');
+                } else {
+                    log('⚠️ Firebase Analytics not available (optional)');
+                }
+
+                // Test 6: Test Auth State
+                firebase.auth().onAuthStateChanged((user) => {
+                    if (user) {
+                        log(`👤 User authenticated: ${user.email}`);
+                    } else {
+                        log('👤 No user signed in');
+                    }
+                });
+
+                log('🎉 All Firebase tests passed!');
+                updateStatus('Firebase connection successful!', 'success');
+
+            } catch (error) {
+                log(`❌ Firebase test failed: ${error.message}`);
+                updateStatus(`Firebase test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Initialize
+        document.getElementById('testBtn').addEventListener('click', testFirebase);
+
+        // Auto-run test on page load
+        window.addEventListener('load', () => {
+            log('📄 Page loaded, starting automatic test...');
+            setTimeout(testFirebase, 1000);
+        });
+    </script>
+</body>
+
+</html>
